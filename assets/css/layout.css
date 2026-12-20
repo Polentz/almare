@@ -49,7 +49,10 @@ img {
     border: 0;
 }
 
-/* ---------- Grid ---------- */
+.main {
+    padding-top: 50vh;
+}
+
 .grid {
     display: grid;
     grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
@@ -162,10 +165,21 @@ img {
     font-size: var(--fs-label);
     font-weight: 400;
     line-height: 1;
-    color: var(--ink);
+    color: #fff;
+    /* white + difference: black on white, inverts over images */
+    mix-blend-mode: difference;
     padding: 0;
     font-family: inherit;
     transition: opacity .25s ease;
+}
+
+/* base.css sets a:link/:visited/... { color: inherit }, which outranks .corner */
+a.corner,
+a.corner:link,
+a.corner:visited,
+a.corner:hover,
+a.corner:active {
+    color: #fff;
 }
 
 .corner:hover,
@@ -238,6 +252,8 @@ img {
     position: absolute;
     top: var(--margin);
     left: var(--margin);
+    color: var(--ink);
+    mix-blend-mode: normal;
 }
 
 .menu__list {
@@ -352,8 +368,10 @@ img {
 
 /* Footer */
 .footer {
+    position: relative;
     background: var(--accent);
     padding-block: 12px 12px;
+    z-index: 999;
 }
 
 .footer__row {
@@ -434,3 +452,47 @@ img {
         transition: none !important;
     }
 }
+
+/* ---------- Hover backdrop: hovered card image fills the viewport behind the page ---------- */
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1; /* above the canvas, below all in-flow content: no positioning needed on content */
+    background: center / cover no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s ease;
+}
+
+.backdrop.is-visible {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+
+    /* Page content sits above the backdrop; text inverts against it, like the logo */
+    .intro,
+    .card__body,
+    .calendar {
+        color: #fff;
+        mix-blend-mode: difference;
+    }
+
+    .event {
+        border-bottom-color: #fff;
+    }
+
+    .btn {
+        border-color: #fff;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+        background: #fff;
+        color: #000;
+    }
+}
+/* Stretched link: the title link covers the whole card */
+.card { position: relative; }
+.card__link::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.card__link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

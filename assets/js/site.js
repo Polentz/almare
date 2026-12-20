@@ -20,3 +20,29 @@
         if (e.key === 'Escape' && menu.classList.contains('is-open')) set(false);
     });
 })();
+
+/* Hover backdrop: the hovered card's image is shown full-viewport behind the page.
+   Listens on the whole .card because the stretched link overlay sits above the image. */
+(() => {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    const cards = document.querySelectorAll('.card');
+    if (!cards.length) return;
+    const layer = document.createElement('div');
+    layer.className = 'backdrop';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.prepend(layer);
+
+    cards.forEach((card) => {
+        const img = card.querySelector('.card__media img');
+        if (!img) return;
+        const show = () => {
+            layer.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+            layer.classList.add('is-visible');
+        };
+        const hide = () => layer.classList.remove('is-visible');
+        card.addEventListener('mouseenter', show);
+        card.addEventListener('mouseleave', hide);
+        card.addEventListener('focusin', show);
+        card.addEventListener('focusout', hide);
+    });
+})();
