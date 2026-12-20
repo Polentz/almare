@@ -299,7 +299,7 @@ a.corner:active {
 .btn {
     display: inline-block;
     border: 1px solid var(--ink);
-    padding: 3px 8px;
+    padding: 4px 8px;
     font-size: var(--fs-small);
     font-weight: 700;
     text-transform: uppercase;
@@ -371,7 +371,7 @@ a.corner:active {
     position: relative;
     background: var(--accent);
     padding-block: 12px 12px;
-    z-index: 999;
+    z-index: 21;
 }
 
 .footer__row {
@@ -379,7 +379,7 @@ a.corner:active {
 }
 
 .footer__row--rule {
-    border-block: 3px solid var(--ink);
+    /* border-block: 3px solid var(--ink); */
     padding-block: 14px 8px;
     margin-block: 10px;
 }
@@ -457,7 +457,8 @@ a.corner:active {
 .backdrop {
     position: fixed;
     inset: 0;
-    z-index: -1; /* above the canvas, below all in-flow content: no positioning needed on content */
+    z-index: -1;
+    /* above the canvas, below all in-flow content: no positioning needed on content */
     background: center / cover no-repeat;
     opacity: 0;
     pointer-events: none;
@@ -492,7 +493,36 @@ a.corner:active {
         color: #000;
     }
 }
+
 /* Stretched link: the title link covers the whole card */
-.card { position: relative; }
-.card__link::after { content: ""; position: absolute; inset: 0; z-index: 2; }
-.card__link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.card {
+    position: relative;
+}
+
+.card__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.card__link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* While a card image is hovered, fade out everything except that card, the corner labels and the logo */
+.intro,
+.calendar,
+.footer,
+.card {
+    transition: opacity .3s ease;
+}
+
+.has-backdrop .intro,
+.has-backdrop .calendar,
+.has-backdrop .footer,
+.has-backdrop .card:not(.is-active) {
+    opacity: 0;
+    pointer-events: none;
+}

@@ -22,7 +22,8 @@
 })();
 
 /* Hover backdrop: the hovered card's image is shown full-viewport behind the page.
-   Listens on the whole .card because the stretched link overlay sits above the image. */
+   The stretched link overlay covers the whole card, so we hit-test the pointer
+   against the image's rectangle instead of relying on hover over the image itself. */
 (() => {
     if (!window.matchMedia('(hover: hover)').matches) return;
     const cards = document.querySelectorAll('.card');
@@ -33,14 +34,26 @@
     document.body.prepend(layer);
 
     cards.forEach((card) => {
-        const img = card.querySelector('.card__media img');
+        const media = card.querySelector('.card__media');
+        const img = media && media.querySelector('img');
         if (!img) return;
         const show = () => {
             layer.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
             layer.classList.add('is-visible');
+            document.body.classList.add('has-backdrop');
+            card.classList.add('is-active');
         };
-        const hide = () => layer.classList.remove('is-visible');
-        card.addEventListener('mouseenter', show);
+        const hide = () => {
+            layer.classList.remove('is-visible');
+            document.body.classList.remove('has-backdrop');
+            card.classList.remove('is-active');
+        };
+        card.addEventListener('mousemove', (e) => {
+            const r = media.getBoundingClientRect();
+            const over = e.clientX >= r.left && e.clientX <= r.right &&
+                         e.clientY >= r.top && e.clientY <= r.bottom;
+            over ? show() : hide();
+        });
         card.addEventListener('mouseleave', hide);
         card.addEventListener('focusin', show);
         card.addEventListener('focusout', hide);
