@@ -246,7 +246,6 @@ a.corner:active {
     height: auto;
 }
 
-/* ---------- Section marker (fixed label left + number right, vertically centred) ---------- */
 .section-marker {
     position: fixed;
     top: 50%;
@@ -303,7 +302,6 @@ a.corner:active {
     text-align: right;
 }
 
-/* Hovering/focusing either list reveals both */
 .section-marker:has(.section-marker__nav:hover) a,
 .section-marker:has(.section-marker__nav:focus-within) a {
     opacity: .5;
@@ -322,7 +320,6 @@ a.corner:active {
     }
 }
 
-/* ---------- Menu overlay ---------- */
 .menu {
     position: fixed;
     inset: 0;

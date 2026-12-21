@@ -19,6 +19,9 @@ let lastIdle = null;
 let touchCycle = [];
 let touchLast = null;
 
+const menuEl = document.getElementById('menu');
+const menuOpen = () => !!menuEl && menuEl.classList.contains('is-open');
+
 const rand = (a, b) => a + Math.random() * (b - a);
 
 const layout = () => {
@@ -77,6 +80,7 @@ const scheduleIdle = (seconds) => {
 };
 
 const idleReveal = () => {
+    if (menuOpen()) { scheduleIdle(1); return; }   // keep the field quiet behind the menu
     const pool = items.filter(i => i !== lastIdle);
     const pick = pool[Math.floor(Math.random() * pool.length)];
     lastIdle = pick;
@@ -103,6 +107,7 @@ const onTouchMove = (e) => {
 };
 
 const onDown = (e) => {
+    if (menuOpen()) return;
     if (e.target.closest && e.target.closest('a')) return;
     if (reduceMotion) return;
     scheduleIdle(IDLE_DELAY);
@@ -114,6 +119,7 @@ const onDown = (e) => {
 };
 
 const onMove = (e) => {
+    if (menuOpen()) { last = null; touchLast = null; return; }
     if (!reduceMotion) scheduleIdle(IDLE_DELAY);
     if (e.pointerType === 'touch') {
         if (e.target.closest && e.target.closest('a')) return;
