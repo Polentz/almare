@@ -14,6 +14,7 @@
     --fs-menu: 32px;
     --fs-label: 16px;
     --fs-title: 32px;
+    --fs-heading: 24px;
     --fs-body: 16px;
     --fs-small: 13px;
 }
@@ -156,6 +157,12 @@ img {
 .t-title {
     font-size: var(--fs-title);
     font-weight: 400;
+    line-height: 1.2;
+}
+
+.t-heading {
+    font-size: var(--fs-heading);
+    font-weight: 700;
     line-height: 1.2;
 }
 
@@ -656,6 +663,7 @@ a.corner:active {
     transition: opacity .3s ease;
 }
 
+.has-backdrop .corner,
 .has-backdrop .intro,
 .has-backdrop:not(.has-event) .calendar,
 .has-backdrop .footer,
