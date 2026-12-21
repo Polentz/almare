@@ -10,6 +10,9 @@
     inset: 0;
     overflow: hidden;
     pointer-events: none;
+    /* Frosted glass, applied once to the whole layer (cheaper than blurring every tile/trail) */
+    -webkit-filter: var(--glass);
+    filter: var(--glass);
 }
 
 .tile,
