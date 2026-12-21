@@ -23,7 +23,7 @@ html {
 }
 
 body {
-    background: var(--paper);
+    /* background: var(--paper); */
     color: var(--ink);
     font-family: "Public Sans", system-ui, sans-serif;
     font-weight: 600;
@@ -327,7 +327,6 @@ a.corner:active {
 /* Card: media + title + text */
 .card__media {
     aspect-ratio: 16 / 9;
-    background: var(--placeholder);
     overflow: hidden;
 }
 
@@ -495,9 +494,12 @@ a.corner:active {
 .card__body,
 .calendar,
 .event {
-    background: var(--paper);
     color: var(--ink);
     mix-blend-mode: normal;
+}
+
+.event {
+    background: var(--paper);
 }
 
 @media (hover: hover) {
@@ -587,7 +589,7 @@ a.corner:active {
 
 /* Events: the hovered event stays, everything else fades */
 .event {
-    transition: opacity .3s ease, background .3s ease;
+    transition: opacity .3s ease;
 }
 
 .has-event .calendar__label,
