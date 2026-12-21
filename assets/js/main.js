@@ -22,7 +22,7 @@ let touchLast = null;
 const rand = (a, b) => a + Math.random() * (b - a);
 
 const layout = () => {
-    const W = window.innerWidth, H = window.innerHeight;
+    const W = field.clientWidth, H = field.clientHeight;
     const cols = W < 700 ? 2 : 4;
     const rows = Math.ceil(tiles.length / cols);
     const cw = W / cols, ch = H / rows;
@@ -89,8 +89,14 @@ const nextTouchItem = () => {
     return touchCycle.pop();
 };
 
+const local = (e) => {
+    const r = field.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top, inside: e.clientY >= r.top && e.clientY <= r.bottom };
+};
+
 const onTouchMove = (e) => {
-    const px = e.clientX, py = e.clientY;
+    const { x: px, y: py, inside } = local(e);
+    if (!inside) return;
     if (touchLast && Math.hypot(px - touchLast.x, py - touchLast.y) < TOUCH_DISTANCE) return;
     touchLast = { x: px, y: py };
     spawnTrail(nextTouchItem(), px, py);
@@ -101,8 +107,10 @@ const onDown = (e) => {
     if (reduceMotion) return;
     scheduleIdle(IDLE_DELAY);
     if (e.pointerType !== 'touch') return;
-    touchLast = { x: e.clientX, y: e.clientY };
-    spawnTrail(nextTouchItem(), e.clientX, e.clientY);   // tap: drop a random image
+    const { x, y, inside } = local(e);
+    if (!inside) return;
+    touchLast = { x, y };
+    spawnTrail(nextTouchItem(), x, y);   // tap: drop a random image
 };
 
 const onMove = (e) => {
@@ -112,7 +120,8 @@ const onMove = (e) => {
         if (!reduceMotion) onTouchMove(e);
         return;
     }
-    const px = e.clientX, py = e.clientY;
+    const { x: px, y: py, inside } = local(e);
+    if (!inside) { last = null; return; }
     let hit = null;
     for (let i = items.length - 1; i >= 0; i--) {
         const t = items[i];
