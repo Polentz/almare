@@ -6,12 +6,13 @@
 
     --margin: 16px;
     --gutter: 12px;
+    --spacer: 24px;
     --columns: 8;
 
-    --fs-label: 32px;
-    --fs-title: 24px;
-    --fs-body: 16px;
-    --fs-small: 12px;
+    --fs-menu: 32px;
+    --fs-title: 32px;
+    --fs-body: 20px;
+    --fs-small: 14px;
 }
 
 html {
@@ -49,14 +50,15 @@ img {
     border: 0;
 }
 
-.main {
+/* main {
     padding-top: 50vh;
-}
+} */
 
 .grid {
     display: grid;
     grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
     column-gap: var(--gutter);
+    row-gap: var(--spacer);
     padding-inline: var(--margin);
 }
 
@@ -130,56 +132,53 @@ img {
 }
 
 /* ---------- Type ---------- */
-.t-label {
-    font-size: var(--fs-label);
+.t-menu {
+    font-size: var(--fs-menu);
     font-weight: 400;
     line-height: 1;
 }
 
 .t-title {
     font-size: var(--fs-title);
-    font-weight: 700;
+    font-weight: 400;
     line-height: 1.2;
 }
 
 .t-body {
     font-size: var(--fs-body);
     font-weight: 700;
+    line-height: 1.2;
 }
 
-.t-small {
+.t-caption {
     font-size: var(--fs-small);
-    font-weight: 400;
+    font-weight: 700;
+    line-height: 1.2;
     text-transform: uppercase;
 }
 
-.t-section {
-    font-size: var(--fs-body);
+.t-label {
+    font-size: var(--fs-small);
     font-weight: 700;
+    line-height: 1;
 }
 
-/* ---------- Fixed corner navigation ---------- */
 .corner {
     position: fixed;
     z-index: 20;
-    font-size: var(--fs-label);
-    font-weight: 400;
-    line-height: 1;
-    color: #fff;
-    /* white + difference: black on white, inverts over images */
+    color: var(--paper);
     mix-blend-mode: difference;
     padding: 0;
     font-family: inherit;
     transition: opacity .25s ease;
 }
 
-/* base.css sets a:link/:visited/... { color: inherit }, which outranks .corner */
 a.corner,
 a.corner:link,
 a.corner:visited,
 a.corner:hover,
 a.corner:active {
-    color: #fff;
+    color: var(--paper);
 }
 
 .corner:hover,
@@ -348,7 +347,7 @@ a.corner:active {
     display: grid;
     grid-template-columns: subgrid;
     grid-column: 1 / -1;
-    padding: 0 16px 24px;
+    padding: 16px 24px;
     border-bottom: 1px solid var(--ink);
     margin-bottom: 0;
 }
@@ -361,7 +360,7 @@ a.corner:active {
     grid-column: 2 / span 5;
 }
 
-.event__main .t-small {
+.event__main .t-caption {
     margin-top: 4px;
     margin-bottom: 18px;
 }
@@ -392,7 +391,7 @@ a.corner:active {
     grid-column: 2 / span 1;
 }
 
-.footer__row .t-small {
+.footer__row .t-caption {
     font-size: var(--fs-small);
 }
 
@@ -406,7 +405,7 @@ a.corner:active {
 @media (max-width: 800px) {
     :root {
         --columns: 4;
-        --fs-label: 20px;
+        --fs-menu: 20px;
     }
 
     .grid>* {
@@ -475,22 +474,22 @@ a.corner:active {
     .intro,
     .card__body,
     .calendar {
-        color: #fff;
+        color: var(--paper);
         mix-blend-mode: difference;
     }
 
     .event {
-        border-bottom-color: #fff;
+        border-bottom-color: var(--paper);
     }
 
     .btn {
-        border-color: #fff;
+        border-color: var(--paper);
     }
 
     .btn:hover,
     .btn:focus-visible {
-        background: #fff;
-        color: #000;
+        background: var(--paper);
+        color: var(--ink);
     }
 }
 

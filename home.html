@@ -66,11 +66,11 @@
 </head>
 
 <body>
-    <button class="corner corner--tl" type="button" data-menu-open aria-expanded="false"
+    <button class="corner corner--tl t-menu" type="button" data-menu-open aria-expanded="false"
         aria-controls="menu">Menu</button>
-    <a class="corner corner--tr" href="#" lang="it" aria-label="Switch language">Ita/Eng</a>
-    <a class="corner corner--bl" href="#follow">Follow</a>
-    <a class="corner corner--br" href="#support">Support</a>
+    <a class="corner corner--tr t-menu" href="#" lang="it" aria-label="Switch language">Ita/Eng</a>
+    <a class="corner corner--bl t-menu" href="#follow">Follow</a>
+    <a class="corner corner--br t-menu" href="#support">Support</a>
 
     <div class="brand"><img src="media/almare-logo.webp" alt="Almare" width="94"></div>
 
@@ -120,12 +120,28 @@
 
     <main>
         <h1 class="visually-hidden">Almare</h1>
-        <!-- <section class="hero" aria-hidden="true"></section> -->
+        <section class="hero" aria-hidden="true">
+            <div id="field" class="field" aria-hidden="true">
+                <div class="tile" data-src="media/almare-1.webp"></div>
+                <div class="tile" data-src="media/almare-2.webp"></div>
+                <div class="tile" data-src="media/almare-3.webp"></div>
+                <div class="tile" data-src="media/almare-4.jpg"></div>
+                <div class="tile" data-src="media/almare-5.webp"></div>
+                <div class="tile" data-src="media/almare-6.jpg"></div>
+                <div class="tile" data-src="media/almare-7.webp"></div>
+                <div class="tile" data-src="media/almare-8.webp"></div>
+                <div class="tile" data-src="media/almare-9.webp"></div>
+                <div class="tile" data-src="media/almare-10.jpg"></div>
+                <div class="tile" data-src="media/almare-11.jpg"></div>
+                <div class="tile" data-src="media/almare-12.jpg"></div>
+            </div>
+        </section>
 
         <section class="intro grid">
-            <p class="intro__lead col-2 span-5">ALMARE è un’organizzazione con sede a Torino dedicata alle pratiche
-                contemporanee che utilizzano il suono come mezzo espressivo.</p>
-            <p class="intro__text col-3 span-5">Curiamo e produciamo eventi dal vivo tra concerti, performance, talk e
+            <p class="intro__lead t-title col-2 span-5">ALMARE è un’organizzazione con sede a Torino dedicata alle
+                pratiche contemporanee che utilizzano il suono come mezzo espressivo.</p>
+            <p class="intro__text t-body col-3 span-5">Curiamo e produciamo eventi dal vivo tra concerti, performance,
+                talk e
                 listening session, insieme a mostre e progetti editoriali, e commissioniamo e sviluppiamo opere
                 artistiche originali per creare spazi di sperimentazione e scambio.</p>
         </section>
@@ -142,13 +158,13 @@
         </section>
 
         <section class="calendar grid" aria-labelledby="calendar-title">
-            <h2 class="calendar__label" id="calendar-title">Calendario</h2>
+            <h2 class="calendar__label t-label" id="calendar-title">Calendario</h2>
             <ul class="events">
                 <li class="event">
                     <time class="event__date t-title" datetime="2026-12-13">13.12.2026</time>
                     <div class="event__main">
                         <h3 class="t-title">(So)Niche ’26 plays Melodrama (for Carol Rama) by Félicia Atkinson</h3>
-                        <p class="t-small">Archivio Carol Rama</p>
+                        <p class="t-caption">Archivio Carol Rama</p>
                         <div class="btn-group">
                             <a class="btn" href="#">More info</a>
                             <a class="btn" href="#">Ticket</a>
@@ -159,7 +175,7 @@
                     <time class="event__date t-title" datetime="2026-12-13">13.12.2026</time>
                     <div class="event__main">
                         <h3 class="t-title">(So)Niche ’26 plays Melodrama (for Carol Rama) by Félicia Atkinson</h3>
-                        <p class="t-small">Archivio Carol Rama</p>
+                        <p class="t-caption">Archivio Carol Rama</p>
                         <div class="btn-group">
                             <a class="btn" href="#">More info</a>
                             <a class="btn" href="#">Ticket</a>
@@ -170,7 +186,7 @@
                     <time class="event__date t-title" datetime="2026-12-13">13.12.2026</time>
                     <div class="event__main">
                         <h3 class="t-title">(So)Niche ’26 plays Melodrama (for Carol Rama) by Félicia Atkinson</h3>
-                        <p class="t-small">Archivio Carol Rama</p>
+                        <p class="t-caption">Archivio Carol Rama</p>
                         <div class="btn-group">
                             <a class="btn" href="#">More info</a>
                             <a class="btn" href="#">Ticket</a>
@@ -181,7 +197,7 @@
                     <time class="event__date t-title" datetime="2026-12-13">13.12.2026</time>
                     <div class="event__main">
                         <h3 class="t-title">(So)Niche ’26 plays Melodrama (for Carol Rama) by Félicia Atkinson</h3>
-                        <p class="t-small">Archivio Carol Rama</p>
+                        <p class="t-caption">Archivio Carol Rama</p>
                         <div class="btn-group">
                             <a class="btn" href="#">More info</a>
                             <a class="btn" href="#">Ticket</a>
@@ -212,7 +228,7 @@
     </main>
 
     <footer class="footer" id="follow">
-        <div class="grid footer__row t-small">
+        <div class="grid footer__row t-caption">
             <span>Dove siamo</span><span>Follow</span><span>Mixtape</span><span>Newsletter</span><span>Email</span>
         </div>
         <div class="grid footer__row footer__row--rule footer__links">
@@ -223,7 +239,7 @@
             <p><a href="https://mailchi.mp/almare.xyz/newsletter-almare" rel="noopener">Subscribe</a></p>
             <p><a href="mailto:info@almare.xyz">info@almare.xyz</a></p>
         </div>
-        <div class="grid footer__row t-small" id="support">
+        <div class="grid footer__row t-caption" id="support">
             <p>CF 97831410010<br>PIVA 12454560017</p>
             <a href="#">Privacy policy</a>
             <p><a href="#">Cookies policy</a><br><a href="#">Cookies preferences</a></p>
@@ -233,6 +249,7 @@
         </div>
     </footer>
 
+    <script src="assets/js/main.js"></script>
     <script src="assets/js/site.js"></script>
 </body>
 
