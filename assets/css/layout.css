@@ -355,6 +355,7 @@ a.corner:active {
     padding: 16px 24px;
     border-bottom: 1px solid var(--ink);
     margin-bottom: 0;
+    z-index: 20;
 }
 
 .event__date {
@@ -401,6 +402,7 @@ a.corner:active {
 .footer__row:last-of-type {
     font-size: 12px;
     padding: 0;
+    align-items: end;
 }
 
 .footer__links {
@@ -481,7 +483,31 @@ a.corner:active {
     .card__body,
     .calendar {
         color: var(--paper);
+    }
+
+    .intro,
+    .card__body,
+    .calendar__label,
+    .event {
         mix-blend-mode: difference;
+    }
+
+    /* Open event: solid white panel, normal colours */
+    .event.is-open {
+        background: var(--paper);
+        color: var(--ink);
+        mix-blend-mode: normal;
+        border-bottom-color: transparent;
+    }
+
+    .event.is-open .btn {
+        border-color: var(--ink);
+    }
+
+    .event.is-open .btn:hover,
+    .event.is-open .btn:focus-visible {
+        background: var(--ink);
+        color: var(--paper);
     }
 
     .event {
@@ -525,9 +551,66 @@ a.corner:active {
 }
 
 .has-backdrop .intro,
-.has-backdrop .calendar,
+.has-backdrop:not(.has-event) .calendar,
 .has-backdrop .footer,
 .has-backdrop .card:not(.is-active) {
     opacity: 0;
     pointer-events: none;
+}
+
+/* Events: the hovered event stays, everything else fades */
+.event {
+    transition: opacity .3s ease, background .3s ease;
+}
+
+.has-event .calendar__label,
+.has-event .event:not(.is-active) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+button.btn {
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Accordion */
+.event__more {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .35s ease;
+}
+
+.event.is-open .event__more {
+    grid-template-rows: 1fr;
+}
+
+.event__more-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.event__more-inner>p:first-child {
+    margin-top: 28px;
+}
+
+.event__more-inner>p+p {
+    margin-top: 16px;
+}
+
+.event__more-inner .event__credits {
+    margin-top: 24px;
+    font-style: italic;
+}
+
+.event__more-inner .t-body {
+    font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .event__more {
+        transition: none;
+    }
 }

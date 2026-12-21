@@ -24,14 +24,22 @@
 /* Hover backdrop: the hovered card's image is shown full-viewport behind the page.
    The stretched link overlay covers the whole card, so we hit-test the pointer
    against the image's rectangle instead of relying on hover over the image itself. */
+function getBackdrop() {
+    let layer = document.querySelector('.backdrop');
+    if (!layer) {
+        layer = document.createElement('div');
+        layer.className = 'backdrop';
+        layer.setAttribute('aria-hidden', 'true');
+        document.body.prepend(layer);
+    }
+    return layer;
+}
+
 (() => {
     if (!window.matchMedia('(hover: hover)').matches) return;
     const cards = document.querySelectorAll('.card');
     if (!cards.length) return;
-    const layer = document.createElement('div');
-    layer.className = 'backdrop';
-    layer.setAttribute('aria-hidden', 'true');
-    document.body.prepend(layer);
+    const layer = getBackdrop();
 
     cards.forEach((card) => {
         const media = card.querySelector('.card__media');
@@ -57,5 +65,53 @@
         card.addEventListener('mouseleave', hide);
         card.addEventListener('focusin', show);
         card.addEventListener('focusout', hide);
+    });
+})();
+
+
+/* Calendar events: hover shows the event's image as backdrop; "More info" toggles an accordion. */
+(() => {
+    const events = document.querySelectorAll('.event');
+    if (!events.length) return;
+    const canHover = window.matchMedia('(hover: hover)').matches;
+    const layer = canHover ? getBackdrop() : null;
+    const body = document.body;
+
+    const show = (ev) => {
+        if (!layer || !ev.dataset.image) return;
+        events.forEach((e) => e.classList.toggle('is-active', e === ev));
+        layer.style.backgroundImage = `url("${ev.dataset.image}")`;
+        layer.classList.add('is-visible');
+        body.classList.add('has-backdrop', 'has-event');
+    };
+    const hide = (ev) => {
+        if (!layer || ev.classList.contains('is-open')) return;
+        ev.classList.remove('is-active');
+        layer.classList.remove('is-visible');
+        body.classList.remove('has-backdrop', 'has-event');
+    };
+
+    events.forEach((ev) => {
+        ev.addEventListener('mouseenter', () => show(ev));
+        ev.addEventListener('mouseleave', () => hide(ev));
+        ev.addEventListener('focusin', () => show(ev));
+        ev.addEventListener('focusout', (e) => { if (!ev.contains(e.relatedTarget)) hide(ev); });
+
+        const btn = ev.querySelector('[data-more]');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+            const open = !ev.classList.contains('is-open');
+            if (open) events.forEach((o) => {
+                if (o === ev) return;
+                o.classList.remove('is-open');
+                const b = o.querySelector('[data-more]');
+                if (b) { b.setAttribute('aria-expanded', 'false'); b.textContent = 'More info'; }
+            });
+            ev.classList.toggle('is-open', open);
+            btn.setAttribute('aria-expanded', String(open));
+            btn.textContent = open ? 'Less info' : 'More info';
+            if (open) show(ev);
+            else if (!ev.matches(':hover')) hide(ev);
+        });
     });
 })();
