@@ -115,3 +115,26 @@ function getBackdrop() {
         });
     });
 })();
+
+
+/* Section marker: fixed label (left) + number (right) at mid-viewport.
+   Updates as soon as a [data-section] crosses the vertical centre of the viewport. */
+(() => {
+    const marker = document.querySelector('.section-marker');
+    const sections = [...document.querySelectorAll('[data-section]')];
+    if (!marker || !sections.length) return;
+    const label = marker.querySelector('.section-marker__label');
+    const index = marker.querySelector('.section-marker__index');
+
+    const set = (section) => {
+        label.textContent = section.dataset.section;
+        index.textContent = String(sections.indexOf(section) + 1).padStart(2, '0');
+    };
+    set(sections[0]);
+
+    // A 1px-tall detection band at the viewport centre
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) set(e.target); });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    sections.forEach((s) => io.observe(s));
+})();

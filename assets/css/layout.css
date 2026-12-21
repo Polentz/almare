@@ -23,7 +23,7 @@ html {
 }
 
 body {
-    /* background: var(--paper); */
+    background: var(--paper);
     color: var(--ink);
     font-family: "Public Sans", system-ui, sans-serif;
     font-weight: 600;
@@ -54,14 +54,17 @@ img {
 }
 
 .main {
-    /* max-width: 1440px;
-    margin: 0 auto; */
     display: flex;
     flex-direction: column;
     gap: var(--section-spacer);
     padding: 16px;
     margin-bottom: var(--section-spacer);
 }
+
+/* .section {
+    max-width: 1440px;
+    margin: 0 auto;
+} */
 
 /* .main {
     padding-top: calc(50vh + 140px);
@@ -231,8 +234,34 @@ a.corner:active {
 }
 
 .brand img {
-    width: 80px;
+    width: 64px;
     height: auto;
+}
+
+/* ---------- Section marker (fixed label left + number right, vertically centred) ---------- */
+.section-marker {
+    position: fixed;
+    top: 50%;
+    left: var(--margin);
+    right: var(--margin);
+    z-index: 15;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    color: var(--paper);
+    mix-blend-mode: difference;
+    pointer-events: none;
+    transition: opacity .3s ease;
+}
+
+.has-backdrop:not(.has-event) .section-marker {
+    opacity: 0;
+}
+
+@media (max-width: 800px) {
+    .section-marker {
+        display: none;
+    }
 }
 
 /* ---------- Menu overlay ---------- */
@@ -508,7 +537,6 @@ a.corner:active {
     body.has-backdrop .intro,
     body.has-backdrop .card__body,
     body.has-backdrop .calendar,
-    body.has-backdrop .calendar__label,
     body.has-backdrop .event {
         background: transparent;
         color: var(--paper);
@@ -516,7 +544,6 @@ a.corner:active {
 
     body.has-backdrop .intro,
     body.has-backdrop .card__body,
-    body.has-backdrop .calendar__label,
     body.has-backdrop .event {
         mix-blend-mode: difference;
     }
@@ -592,7 +619,6 @@ a.corner:active {
     transition: opacity .3s ease;
 }
 
-.has-event .calendar__label,
 .has-event .event:not(.is-active) {
     opacity: 0;
     pointer-events: none;

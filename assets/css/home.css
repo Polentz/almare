@@ -36,15 +36,6 @@
     align-items: start;
 }
 
-.calendar__label {
-    grid-column: 1 / span 1;
-    position: sticky;
-    top: calc(50vh - .6em);
-    top: calc(50svh - .6em);
-    align-self: start;
-    padding-top: 16px;
-}
-
 .calendar .events {
     grid-column: 2 / span 6;
     display: grid;
@@ -67,13 +58,8 @@
 
     .feature .card,
     .cards .card,
-    .calendar .events,
-    .calendar__label {
+    .calendar .events {
         grid-column: 1 / -1;
-    }
-
-    .calendar__label {
-        position: static;
     }
 
     .calendar {
