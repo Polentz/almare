@@ -22,13 +22,11 @@
     will-change: opacity, transform;
 }
 
-/* .intro {
-    padding-block: 80px;
+.intro {
+    position: relative;
+    height: calc(100vh - var(--section-spacer) - var(--offset));
+    height: calc(100svh - var(--section-spacer) - var(--offset));
 }
-
-.feature {
-    padding-bottom: 100px;
-} */
 
 .feature .card {
     grid-column: 5 / span 4;

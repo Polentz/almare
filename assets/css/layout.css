@@ -8,6 +8,7 @@
     --gutter: 12px;
     --spacer: 24px;
     --section-spacer: 160px;
+    --offset: 80px;
     --columns: 8;
 
     --fs-menu: 32px;
@@ -62,9 +63,9 @@ img {
     margin-bottom: var(--section-spacer);
 }
 
-.main {
+/* .main {
     padding-top: calc(50vh + 140px);
-}
+} */
 
 .grid {
     display: grid;
@@ -470,58 +471,84 @@ a.corner:active {
     opacity: 0;
     pointer-events: none;
     transition: opacity .4s ease;
+    /* filter: grayscale(1) contrast(1.15) brightness(.85); */
+    filter: opacity(.5);
+}
+
+/* Film grain */
+.backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    mix-blend-mode: overlay;
 }
 
 .backdrop.is-visible {
     opacity: 1;
 }
 
+/* Default: normal blending, ink on paper */
+.intro,
+.card__body,
+.calendar,
+.event {
+    background: var(--paper);
+    color: var(--ink);
+    mix-blend-mode: normal;
+}
+
 @media (hover: hover) {
 
-    /* Page content sits above the backdrop; text inverts against it, like the logo */
-    .intro,
-    .card__body,
-    .calendar {
+    /* While a backdrop is shown, content turns transparent and inverts against it, like the logo */
+    body.has-backdrop .intro,
+    body.has-backdrop .card__body,
+    body.has-backdrop .calendar,
+    body.has-backdrop .calendar__label,
+    body.has-backdrop .event {
+        background: transparent;
         color: var(--paper);
     }
 
-    .intro,
-    .card__body,
-    .calendar__label,
-    .event {
+    body.has-backdrop .intro,
+    body.has-backdrop .card__body,
+    body.has-backdrop .calendar__label,
+    body.has-backdrop .event {
         mix-blend-mode: difference;
     }
 
-    /* Open event: solid white panel, normal colours */
-    .event.is-open {
+    body.has-backdrop .event {
+        border-bottom-color: var(--paper);
+    }
+
+    body.has-backdrop .btn {
+        border-color: var(--paper);
+    }
+
+    body.has-backdrop .btn:hover,
+    body.has-backdrop .btn:focus-visible {
+        background: var(--paper);
+        color: var(--ink);
+    }
+
+    /* Open event: solid paper panel, normal blending, same colours as the default state */
+    body.has-backdrop .event.is-open {
         background: var(--paper);
         color: var(--ink);
         mix-blend-mode: normal;
         border-bottom-color: transparent;
     }
 
-    .event.is-open .btn {
+    body.has-backdrop .event.is-open .btn {
         border-color: var(--ink);
     }
 
-    .event.is-open .btn:hover,
-    .event.is-open .btn:focus-visible {
+    body.has-backdrop .event.is-open .btn:hover,
+    body.has-backdrop .event.is-open .btn:focus-visible {
         background: var(--ink);
         color: var(--paper);
-    }
-
-    .event {
-        border-bottom-color: var(--paper);
-    }
-
-    .btn {
-        border-color: var(--paper);
-    }
-
-    .btn:hover,
-    .btn:focus-visible {
-        background: var(--paper);
-        color: var(--ink);
     }
 }
 
