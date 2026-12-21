@@ -8,7 +8,7 @@
     --gutter: 12px;
     --spacer: 24px;
     --section-spacer: 160px;
-    --offset: 80px;
+    --offset: 40px;
     --columns: 8;
 
     --fs-menu: 32px;
@@ -256,6 +256,56 @@ a.corner:active {
 
 .has-backdrop:not(.has-event) .section-marker {
     opacity: 0;
+}
+
+/* Section list: only the active label shows; on hover/focus all appear, the active one stays put */
+.section-marker__nav {
+    --step: 28px;
+    position: relative;
+    pointer-events: auto;
+}
+
+.section-marker__nav ul {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    list-style: none;
+    transform: translateY(calc(-1 * (var(--i, 0) + .5) * var(--step)));
+}
+
+.section-marker__nav a {
+    display: block;
+    height: var(--step);
+    line-height: var(--step);
+    white-space: nowrap;
+    color: var(--paper);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+
+.section-marker__nav a.is-current {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.section-marker__nav--index ul {
+    left: auto;
+    right: 0;
+    text-align: right;
+}
+
+/* Hovering/focusing either list reveals both */
+.section-marker:has(.section-marker__nav:hover) a,
+.section-marker:has(.section-marker__nav:focus-within) a {
+    opacity: .5;
+    pointer-events: auto;
+}
+
+.section-marker:has(.section-marker__nav:hover) a.is-current,
+.section-marker:has(.section-marker__nav:focus-within) a.is-current,
+.section-marker .section-marker__nav ul a:is(:hover, :focus-visible, .is-hover) {
+    opacity: 1;
 }
 
 @media (max-width: 800px) {

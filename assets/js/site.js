@@ -117,22 +117,62 @@ function getBackdrop() {
 })();
 
 
-/* Section marker: fixed label (left) + number (right) at mid-viewport.
-   Updates as soon as a [data-section] crosses the vertical centre of the viewport. */
+/* Section marker: fixed label list (left) + number list (right) at mid-viewport.
+   The active section updates as soon as a [data-section] crosses the vertical centre of the viewport.
+   Hovering/focusing either list reveals both; clicking an item scrolls to that section. */
 (() => {
     const marker = document.querySelector('.section-marker');
     const sections = [...document.querySelectorAll('[data-section]')];
     if (!marker || !sections.length) return;
-    const label = marker.querySelector('.section-marker__label');
-    const index = marker.querySelector('.section-marker__index');
+    const navs = [...marker.querySelectorAll('.section-marker__nav')];
+    const labelNav = navs.find((n) => !n.classList.contains('section-marker__nav--index'));
+    const indexNav = marker.querySelector('.section-marker__nav--index');
+    const num = (i) => String(i + 1).padStart(2, '0');
+
+    const goTo = (section) => {
+        // Land with the section's top at 30% of the viewport so it crosses the centre line
+        const top = section.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    };
+
+    const build = (nav, text) => {
+        const list = document.createElement('ul');
+        const links = sections.map((section, i) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#';
+            a.textContent = text(section, i);
+            a.addEventListener('click', (e) => { e.preventDefault(); goTo(section); a.blur(); });
+            // Hovering a label or number highlights both of that section
+            const pair = (on) => groups.forEach((g) => g.links[i] && g.links[i].classList.toggle('is-hover', on));
+            a.addEventListener('mouseenter', () => pair(true));
+            a.addEventListener('mouseleave', () => pair(false));
+            li.appendChild(a);
+            list.appendChild(li);
+            return a;
+        });
+        nav.appendChild(list);
+        return { list, links };
+    };
+
+    const groups = [];
+    groups.push(
+        build(labelNav, (s) => s.dataset.section),
+        build(indexNav, (s, i) => num(i)),
+    );
 
     const set = (section) => {
-        label.textContent = section.dataset.section;
-        index.textContent = String(sections.indexOf(section) + 1).padStart(2, '0');
+        const i = sections.indexOf(section);
+        groups.forEach(({ list, links }) => {
+            list.style.setProperty('--i', i);
+            links.forEach((a, n) => {
+                a.classList.toggle('is-current', n === i);
+                if (n === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+            });
+        });
     };
     set(sections[0]);
 
-    // A 1px-tall detection band at the viewport centre
     const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => { if (e.isIntersecting) set(e.target); });
     }, { rootMargin: '-50% 0px -50% 0px' });
